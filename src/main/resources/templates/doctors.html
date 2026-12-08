@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Doctors – HMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">🏥</span>
+            <div>
+                <div class="brand-text">HMS</div>
+                <div class="brand-sub">Hospital Management</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Overview</div>
+            <a th:href="@{/dashboard}">
+                <span class="nav-icon">🏠</span><span class="nav-text">Dashboard</span>
+            </a>
+            <div class="nav-label">Manage</div>
+            <a th:href="@{/doctors/list}" class="active">
+                <span class="nav-icon">👨‍⚕️</span><span class="nav-text">Doctors</span>
+            </a>
+            <a th:href="@{/doctors/add}">
+                <span class="nav-icon">➕</span><span class="nav-text">Add Doctor</span>
+            </a>
+            <a th:href="@{/patients/list}">
+                <span class="nav-icon">🧑</span><span class="nav-text">Patients</span>
+            </a>
+            <a th:href="@{/patients/add}">
+                <span class="nav-icon">➕</span><span class="nav-text">Add Patient</span>
+            </a>
+            <div class="nav-label">Scheduling</div>
+            <a th:href="@{/appointment/list}">
+                <span class="nav-icon">📅</span><span class="nav-text">Appointments</span>
+            </a>
+            <a th:href="@{/appointment/add}">
+                <span class="nav-icon">➕</span><span class="nav-text">New Appointment</span>
+            </a>
+            <div class="nav-label">Pharmacy</div>
+            <a th:href="@{/prescription/list}">
+                <span class="nav-icon">💊</span><span class="nav-text">Prescriptions</span>
+            </a>
+            <a th:href="@{/prescription/add}">
+                <span class="nav-icon">➕</span><span class="nav-text">Add Prescription</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">HMS v1.0</div>
+    </aside>
+
+    <!-- ── Main ── -->
+    <div class="main">
+        <div class="topbar">
+            <div class="topbar-title"><span>👨‍⚕️</span> Doctor Management</div>
+            <div class="topbar-right">
+                <a class="btn btn-primary" th:href="@{/doctors/add}">+ Add Doctor</a>
+            </div>
+        </div>
+
+        <div class="content">
+
+            <!-- Toast placeholder -->
+            <div class="toast-container" id="toastContainer"></div>
+
+            <div class="page-header">
+                <div class="page-title"><span>👨‍⚕️</span> All Doctors</div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Specialization</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="doctor : ${doctors}">
+                            <td th:text="${doctor.id}"></td>
+                            <td><strong th:text="${doctor.name}"></strong></td>
+                            <td>
+                                <span class="badge badge-blue" th:text="${doctor.specialization}"></span>
+                            </td>
+                            <td th:text="${doctor.phone}"></td>
+                            <td>
+                                <div class="action-group">
+                                    <a class="btn-action btn-view"
+                                       th:href="@{'/doctors/' + ${doctor.id}}">👁 View</a>
+                                    <a class="btn-action btn-edit"
+                                       th:href="@{'/doctors/edit/' + ${doctor.id}}">✏️ Edit</a>
+                                    <form th:action="@{'/doctors/delete/' + ${doctor.id}}"
+                                          method="post" style="display:inline;">
+                                        <button class="btn-action btn-delete"
+                                                onclick="return confirm('Delete this doctor?')">
+                                            🗑 Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(doctors)}">
+                            <td colspan="5" style="text-align:center; padding:30px; color:#94a3b8;">
+                                No doctors found. <a th:href="@{/doctors/add}" style="color:#2563eb;">Add one</a>.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="table-footer">
+                    <form th:action="@{/doctors/deleteAll}" method="post">
+                        <button class="btn btn-danger" type="submit"
+                                onclick="return confirm('Delete ALL doctors? This cannot be undone!')">
+                            🗑 Delete All Doctors
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Show success toast if redirected after action
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('success')) showToast('Action completed successfully!', 'success');
+
+    function showToast(msg, type = 'success') {
+        const c = document.getElementById('toastContainer');
+        const t = document.createElement('div');
+        t.className = `toast toast-${type}`;
+        t.innerHTML = `<span class="toast-icon">${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+                       <span class="toast-msg">${msg}</span>`;
+        c.appendChild(t);
+        setTimeout(() => { t.classList.add('hide'); setTimeout(() => t.remove(), 400); }, 3000);
+    }
+</script>
+
+</body>
+</html>

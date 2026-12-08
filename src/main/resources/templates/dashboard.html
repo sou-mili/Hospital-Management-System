@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Dashboard – HMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">🏥</span>
+            <div>
+                <div class="brand-text">HMS</div>
+                <div class="brand-sub">Hospital Management</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-label">Overview</div>
+            <a th:href="@{/dashboard}" class="active">
+                <span class="nav-icon">🏠</span><span class="nav-text">Dashboard</span>
+            </a>
+
+            <div class="nav-label">Manage</div>
+            <a th:href="@{/doctors/list}">
+                <span class="nav-icon">👨‍⚕️</span><span class="nav-text">Doctors</span>
+            </a>
+            <a th:href="@{/doctors/add}">
+                <span class="nav-icon">➕</span><span class="nav-text">Add Doctor</span>
+            </a>
+            <a th:href="@{/patients/list}">
+                <span class="nav-icon">🧑</span><span class="nav-text">Patients</span>
+            </a>
+            <a th:href="@{/patients/add}">
+                <span class="nav-icon">➕</span><span class="nav-text">Add Patient</span>
+            </a>
+
+            <div class="nav-label">Scheduling</div>
+            <a th:href="@{/appointment/list}">
+                <span class="nav-icon">📅</span><span class="nav-text">Appointments</span>
+            </a>
+            <a th:href="@{/appointment/add}">
+                <span class="nav-icon">➕</span><span class="nav-text">New Appointment</span>
+            </a>
+
+            <div class="nav-label">Pharmacy</div>
+            <a th:href="@{/prescription/list}">
+                <span class="nav-icon">💊</span><span class="nav-text">Prescriptions</span>
+            </a>
+            <a th:href="@{/prescription/add}">
+                <span class="nav-icon">➕</span><span class="nav-text">Add Prescription</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <form th:action="@{/logout}" method="post" style="margin:0;">
+                <button type="submit"
+                        style="width:100%;background:none;border:1px solid #334155;color:#94a3b8;
+                               padding:8px 12px;border-radius:8px;cursor:pointer;font-size:13px;
+                               font-family:inherit;transition:all .2s ease;"
+                        onmouseover="this.style.background='#1e293b';this.style.color='#f1f5f9'"
+                        onmouseout="this.style.background='none';this.style.color='#94a3b8'">
+                    🚪 Logout
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- ── Main ── -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="topbar-title">🚀 Hospital Dashboard</div>
+            <div class="topbar-right">
+                <span class="topbar-badge" sec:authentication="name">User</span>
+                <form th:action="@{/logout}" method="post" style="margin:0;">
+                    <button type="submit"
+                            style="padding:8px 16px;background:#fee2e2;color:#dc2626;border:none;
+                                   border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;
+                                   font-family:inherit;transition:all .2s ease;"
+                            onmouseover="this.style.background='#dc2626';this.style.color='#fff'"
+                            onmouseout="this.style.background='#fee2e2';this.style.color='#dc2626'">
+                        🚪 Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">👨‍⚕️</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Doctors</div>
+                        <div class="stat-value" th:text="${doctorCount}">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">🧑</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Patients</div>
+                        <div class="stat-value" th:text="${patientCount}">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">📅</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Appointments</div>
+                        <div class="stat-value" th:text="${appointmentCount}">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon teal">💊</div>
+                    <div class="stat-info">
+                        <div class="stat-label">Prescriptions</div>
+                        <div class="stat-value" th:text="${prescriptionCount}">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="chart-box">
+                <h3>📊 Overview Chart</h3>
+                <canvas id="chart" height="80"></canvas>
+            </div>
+
+            <!-- Module cards -->
+            <div class="module-grid">
+                <a class="module-card" th:href="@{/doctors/list}">
+                    <div class="module-icon">👨‍⚕️</div>
+                    <div class="module-name">Doctors</div>
+                    <div class="module-desc">Manage all doctors</div>
+                </a>
+                <a class="module-card" th:href="@{/patients/list}">
+                    <div class="module-icon">🧑</div>
+                    <div class="module-name">Patients</div>
+                    <div class="module-desc">View &amp; manage patients</div>
+                </a>
+                <a class="module-card" th:href="@{/appointment/list}">
+                    <div class="module-icon">📅</div>
+                    <div class="module-name">Appointments</div>
+                    <div class="module-desc">Schedule &amp; track</div>
+                </a>
+                <a class="module-card" th:href="@{/prescription/list}">
+                    <div class="module-icon">💊</div>
+                    <div class="module-name">Prescriptions</div>
+                    <div class="module-desc">Manage prescriptions</div>
+                </a>
+            </div>
+
+        </div><!-- /content -->
+    </div><!-- /main -->
+</div><!-- /layout -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:inline="javascript">
+    new Chart(document.getElementById('chart'), {
+        type: 'bar',
+        data: {
+            labels: ['Doctors', 'Patients', 'Appointments', 'Prescriptions'],
+            datasets: [{
+                label: 'Total Count',
+                data: [
+                    [[${doctorCount}]],
+                    [[${patientCount}]],
+                    [[${appointmentCount}]],
+                    [[${prescriptionCount}]]
+                ],
+                backgroundColor: ['#3b82f6','#22c55e','#f59e0b','#14b8a6'],
+                borderRadius: 8,
+                borderSkipped: false
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#f1f5f9' } },
+                x: { grid: { display: false } }
+            },
+            animation: { duration: 1200, easing: 'easeOutQuart' }
+        }
+    });
+</script>
+
+</body>
+</html>

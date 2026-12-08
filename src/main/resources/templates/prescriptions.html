@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Prescriptions – HMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">🏥</span>
+            <div>
+                <div class="brand-text">HMS</div>
+                <div class="brand-sub">Hospital Management</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-label">Overview</div>
+            <a th:href="@{/dashboard}">
+                <span class="nav-icon">🏠</span><span class="nav-text">Dashboard</span>
+            </a>
+            <div class="nav-label">Manage</div>
+            <a th:href="@{/doctors/list}">
+                <span class="nav-icon">👨‍⚕️</span><span class="nav-text">Doctors</span>
+            </a>
+            <a th:href="@{/doctors/add}">
+                <span class="nav-icon">➕</span><span class="nav-text">Add Doctor</span>
+            </a>
+            <a th:href="@{/patients/list}">
+                <span class="nav-icon">🧑</span><span class="nav-text">Patients</span>
+            </a>
+            <a th:href="@{/patients/add}">
+                <span class="nav-icon">➕</span><span class="nav-text">Add Patient</span>
+            </a>
+            <div class="nav-label">Scheduling</div>
+            <a th:href="@{/appointment/list}">
+                <span class="nav-icon">📅</span><span class="nav-text">Appointments</span>
+            </a>
+            <a th:href="@{/appointment/add}">
+                <span class="nav-icon">➕</span><span class="nav-text">New Appointment</span>
+            </a>
+            <div class="nav-label">Pharmacy</div>
+            <a th:href="@{/prescription/list}" class="active">
+                <span class="nav-icon">💊</span><span class="nav-text">Prescriptions</span>
+            </a>
+            <a th:href="@{/prescription/add}">
+                <span class="nav-icon">➕</span><span class="nav-text">Add Prescription</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">HMS v1.0</div>
+    </aside>
+
+    <!-- ── Main ── -->
+    <div class="main">
+        <div class="topbar">
+            <div class="topbar-title"><span>💊</span> Prescription Management</div>
+            <div class="topbar-right">
+                <a class="btn btn-teal" th:href="@{/prescription/add}">+ Add Prescription</a>
+            </div>
+        </div>
+
+        <div class="content">
+
+            <div class="toast-container" id="toastContainer"></div>
+
+            <div class="page-header">
+                <div class="page-title"><span>💊</span> All Prescriptions</div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Medicine</th>
+                            <th>Dosage</th>
+                            <th>Notes</th>
+                            <th>Appointment</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${prescriptions}">
+                            <td th:text="${p.id}"></td>
+                            <td>
+                                <span class="badge badge-teal" th:text="${p.medicine}"></span>
+                            </td>
+                            <td th:text="${p.dosage}"></td>
+                            <td style="max-width:200px; word-wrap:break-word;"
+                                th:text="${p.notes}"></td>
+                            <td>
+                                <span class="badge badge-gray"
+                                      th:text="${p.appointment != null ? 'Appt #' + p.appointment.id : 'N/A'}">
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-group">
+                                    <a class="btn-action btn-view"
+                                       th:href="@{'/prescription/search/' + ${p.id}}">👁 View</a>
+                                    <a class="btn-action btn-edit"
+                                       th:href="@{'/prescription/edit/' + ${p.id}}">✏️ Edit</a>
+                                    <form th:action="@{'/prescription/delete/' + ${p.id}}"
+                                          method="post" style="display:inline;">
+                                        <button class="btn-action btn-delete"
+                                                onclick="return confirm('Delete this prescription?')">
+                                            🗑 Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(prescriptions)}">
+                            <td colspan="6" style="text-align:center; padding:30px; color:#94a3b8;">
+                                No prescriptions found. <a th:href="@{/prescription/add}" style="color:#2563eb;">Add one</a>.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
