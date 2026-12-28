@@ -6,7 +6,7 @@ A full-stack **Hospital Management System** built with **Spring Boot 4**, **Spri
 
 ## 🌟 Features at a Glance
 
-| Module | What it does |
+| Module | What it does | 
 |---|---|
 | 🔐 Authentication | Register, login, logout with BCrypt-hashed passwords |
 | 👨‍⚕️ Doctors | Full CRUD — add, view, edit, delete, search by name/specialization |
