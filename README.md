@@ -27,7 +27,7 @@ A full-stack **Hospital Management System** built with **Spring Boot 4**, **Spri
 | Persistence | Spring Data JPA / Hibernate |
 | Database | MySQL 8.x |
 | Templates | Thymeleaf + Thymeleaf Security Extras |
-| Frontend | HTML5, CSS3, Vanilla JS, Chart.js |
+| Frontend | HTML5, CSS3, React JS |
 | Build | Maven (Maven Wrapper included) |
 | Utilities | Lombok, Jakarta Validation |
 
