@@ -321,78 +321,8 @@ The central security configuration class. Defines four beans:
 
 ---
 
-## 🎨 Frontend & Styling
 
-All 17 Thymeleaf templates share a single stylesheet at `static/css/style.css`. Key design decisions:
 
-- **CSS variables** — colors, spacing, shadows, and border-radius are defined as `:root` variables for easy theming.
-- **Sidebar layout** — list pages use a fixed 260px sidebar with grouped navigation sections (Overview / Manage / Scheduling / Pharmacy). Collapses to icon-only mode on screens narrower than 900px.
-- **Form pages** — centered card layout (`max-width: 520px`) with labeled input groups, focus ring glow, and inline field error messages.
-- **Detail pages** — card with a colored left-border accent (blue for doctors, green for patients, yellow for appointments, teal for prescriptions).
-- **Tables** — dark header row, hover highlight, badge-colored status indicators.
-- **Auth pages** — dark gradient background with a floating card, icon-prefixed inputs, and real-time password match feedback on the register page.
-- **Animations** — `fadeUp`, `slideLeft` (sidebar), `popIn` (stat cards) using CSS `@keyframes`.
 
----
 
-## 📸 Screenshots
-
-<div align="center">
-  <img src="screenshots/dashboard.png" alt="Dashboard" width="800"/>
-  <br/>
-  <i>Dashboard Overview</i>
-  <br/><br/>
-
-  <img src="screenshots/doctors_list.png" alt="Doctors List" width="800"/>
-  <br/>
-  <i>Doctors Management</i>
-  <br/><br/>
-
-  <img src="screenshots/patients_list.png" alt="Patients List" width="800"/>
-  <br/>
-  <i>Patients Directory</i>
-  <br/><br/>
-
-  <img src="screenshots/appointments_list.png" alt="Appointments List" width="800"/>
-  <br/>
-  <i>Appointments Scheduling</i>
-  <br/><br/>
-
-  <img src="screenshots/prescriptions_list.png" alt="Prescriptions List" width="800"/>
-  <br/>
-  <i>Prescriptions Records</i>
-  <br/><br/>
-
-  <img src="screenshots/add_appointment.png" alt="Add Appointment" width="800"/>
-  <br/>
-  <i>Booking a New Appointment</i>
-</div>
-
----
-
-## 🔮 Possible Future Enhancements
-
-- **Search & filter** on list pages (by name, date range, status)
-- **Pagination** for large data sets using Spring Data `Pageable`
-- **Email notifications** when an appointment is booked (Spring Mail)
-- **PDF export** for prescriptions (iText / Flying Saucer)
-- **Role separation** — `ROLE_DOCTOR` can only view their own appointments; `ROLE_RECEPTIONIST` can book but not delete
-- **Soft delete** — archive records instead of hard deleting
-- **Dashboard improvements** — today's appointment count, monthly trend line chart
-
----
-
-## 👤 Author
-
-Built as a full-stack Spring Boot learning project covering MVC architecture, Spring Security, JPA relationships, Thymeleaf templating, and modern CSS design.
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-  Built with ❤️ by <strong>Shreyas Kumbhar</strong>
-</div>
 
